@@ -1,0 +1,54 @@
+
+## Datos de entrada
+
+| Campo | Control | Validación (muestra error si) |
+|---|---|---|
+| Estudiante | `txtEstudiante` | Está vacío o contiene números o símbolos |
+| Código | `txtCodigo` | No tiene 4 dígitos |
+| Título | `txtTitulo` | Está vacío |
+| Fecha del préstamo | `dtpPrestamo` | – |
+| Días | `txtDias` | No es un entero entre 1 y 15 |
+| Fecha de devolución | `dtpDevolucion` | Es anterior a la fecha del préstamo |
+
+## Proceso
+
+**Prestar**
+1. Valida todos los campos con `ErrorProvider`.
+2. Si hay errores, muestra un `MessageBox` de tipo Error y detiene el proceso.
+3. Calcula y muestra la fecha límite.
+4. Bloquea los datos del préstamo.
+
+**Devolver**
+1. Si no hay un préstamo registrado, muestra un Warning.
+2. Valida que la fecha de devolución no sea anterior a la del préstamo.
+3. Pide confirmación (Question Sí/No).
+4. Calcula los días de retraso y la mora (días de retraso × RD$ 25).
+5. Suma la mora al acumulador.
+6. Si hubo retraso, muestra un Warning.
+7. Muestra un Information con los días de retraso y la mora a pagar.
+8. Desbloquea los campos.
+
+**Salir**
+- Muestra un Question (Sí/No) para confirmar y cierra la aplicación.
+
+## Salida
+
+- Fecha límite del préstamo.
+- Días de retraso y mora a pagar de la devolución.
+- Total de mora cobrada (acumulador).
+
+## Caso de prueba
+
+El 01/12/2026 se prestó a Marta López el libro 1001, *Lógica*, por 3 días (límite 04/12/2026). Se devuelve el 08/12/2026:
+
+- **Resultado:** 4 días de retraso, mora de **RD$ 100.00**.
+
+## Mensajes de alerta
+
+| Tipo | Cuándo aparece |
+|---|---|
+| Error | Hay campos inválidos |
+| Warning | Devolver sin préstamo registrado o entregar con retraso |
+| Question (Sí/No) | Confirmar la devolución y salir |
+| Information | Días de retraso y mora a pagar |
+
