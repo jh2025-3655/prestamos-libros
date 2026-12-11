@@ -1,0 +1,10 @@
+
+## Descripción
+
+Aplicación de Windows Forms en C# (formulario `frmPrestamos`) para una biblioteca. Permite registrar el préstamo de un libro, calcular la fecha límite de entrega y cobrar la mora si el libro se devuelve tarde.
+
+Reglas del negocio:
+- Fecha límite = fecha del préstamo + días de préstamo.
+- Mora = RD$ 25 por cada día de retraso.
+- Un acumulador guarda el total de mora cobrada.
+
